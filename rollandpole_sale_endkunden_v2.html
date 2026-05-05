@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sparaktion - rollandpole.com</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            background: linear-gradient(135deg, #fff9e6 0%, #fffbf0 100%);
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(227, 181, 5, 0.15);
+            animation: slideIn 0.8s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Header mit Gradient */
+        .header {
+            background: linear-gradient(135deg, #e3b505 0%, #d4a004 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -5%;
+            width: 250px;
+            height: 250px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(20px); }
+        }
+        
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header p {
+            font-size: 16px;
+            opacity: 0.98;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Hero Image */
+        .hero-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        /* Content */
+        .content {
+            padding: 40px 20px;
+        }
+        
+        .intro-text {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 35px;
+            line-height: 1.6;
+        }
+        
+        /* Savings Grid mit Super-Effekten */
+        .savings-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+        
+        .savings-card {
+            background: linear-gradient(135deg, #fff9e6 0%, #fffbf0 100%);
+            border: 2px solid #e3b505;
+            padding: 25px;
+            border-radius: 12px;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        
+        .savings-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(227, 181, 5, 0.2), transparent);
+            transition: left 0.6s ease;
+        }
+        
+        .savings-card:hover::before {
+            left: 100%;
+        }
+        
+        .savings-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(227, 181, 5, 0.25);
+            border-color: #d4a004;
+        }
+        
+        .savings-amount {
+            font-size: 32px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #e3b505, #d4a004);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .savings-threshold {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+        
+        .savings-code {
+            background: linear-gradient(135deg, #e3b505, #d4a004);
+            color: white;
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 700;
+            display: inline-block;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 12px rgba(227, 181, 5, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .savings-code:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 16px rgba(227, 181, 5, 0.4);
+        }
+        
+        .savings-code::after {
+            content: ' ✓';
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .savings-code.copied::after {
+            opacity: 1;
+        }
+        
+        /* Instructions */
+        .instructions {
+            background: linear-gradient(135deg, #fff9e6, #fffbf0);
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 5px solid #e3b505;
+            box-shadow: 0 4px 15px rgba(227, 181, 5, 0.1);
+        }
+        
+        .instructions h3 {
+            color: #d4a004;
+            margin-bottom: 15px;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .instructions h3::before {
+            content: '🚀';
+            margin-right: 10px;
+            font-size: 20px;
+        }
+        
+        .instructions ol {
+            margin-left: 20px;
+            color: #333;
+            line-height: 1.9;
+        }
+        
+        .instructions li {
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+        
+        /* CTA Button */
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #e3b505, #d4a004);
+            color: white;
+            padding: 16px 40px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 17px;
+            transition: all 0.4s ease;
+            text-align: center;
+            width: 100%;
+            margin-bottom: 20px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(227, 181, 5, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: left 0.5s ease;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(227, 181, 5, 0.4);
+        }
+        
+        .cta-button:hover::before {
+            left: 100%;
+        }
+        
+        .cta-button:active {
+            transform: translateY(-1px);
+        }
+        
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #f5f5f5, #fafafa);
+            padding: 25px 20px;
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            border-top: 2px solid #e3b505;
+        }
+        
+        .footer p {
+            margin-bottom: 10px;
+        }
+        
+        .footer p:first-child {
+            font-weight: 700;
+            color: #333;
+        }
+        
+        .footer p:last-child {
+            font-size: 12px;
+            color: #999;
+            margin-top: 15px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 26px;
+            }
+            
+            .header {
+                padding: 30px 15px;
+            }
+            
+            .savings-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .content {
+                padding: 25px 15px;
+            }
+            
+            .savings-card {
+                padding: 20px;
+            }
+            
+            .savings-amount {
+                font-size: 28px;
+            }
+        }
+        
+        /* Sparkle Animation */
+        .sparkle {
+            position: absolute;
+            pointer-events: none;
+        }
+        
+        @keyframes sparkleAnim {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) scale(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🎉 Sparaktion bei rollandpole.com</h1>
+            <p>Attraktive Rabatte – je mehr Sie sparen!</p>
+        </div>
+        
+        <!-- Hero Image -->
+        <img src="https://cdn.shopify.com/s/files/1/0576/8128/1107/files/hf_20260301_175521_23d1c06a-29e6-433e-8b9e-cf964dab31f2_1.png?v=1772388265" alt="Sparaktion rollandpole" class="hero-image">
+        
+        <!-- Main Content -->
+        <div class="content">
+            <p class="intro-text">
+                <strong>Liebe Kundinnen und Kunden,</strong><br><br>
+                bei rollandpole.com warten attraktive Sparvorteile auf Sie! Im Rahmen unserer aktuellen Aktion belohnen wir Ihren Einkauf mit echten Rabatten – je mehr Sie bestellen, desto mehr sparen Sie.
+            </p>
+            
+            <!-- Savings Cards -->
+            <div class="savings-grid">
+                <div class="savings-card" onclick="copyCode(this, '10for100')">
+                    <div class="savings-amount">10 €</div>
+                    <div class="savings-threshold">ab 100 € Einkauf</div>
+                    <div class="savings-code">10for100</div>
+                </div>
+                
+                <div class="savings-card" onclick="copyCode(this, '15for150')">
+                    <div class="savings-amount">15 €</div>
+                    <div class="savings-threshold">ab 150 € Einkauf</div>
+                    <div class="savings-code">15for150</div>
+                </div>
+                
+                <div class="savings-card" onclick="copyCode(this, '45for300')">
+                    <div class="savings-amount">45 €</div>
+                    <div class="savings-threshold">ab 300 € Einkauf</div>
+                    <div class="savings-code">45for300</div>
+                </div>
+                
+                <div class="savings-card" onclick="copyCode(this, '100for600')">
+                    <div class="savings-amount">100 €</div>
+                    <div class="savings-threshold">ab 600 € Einkauf</div>
+                    <div class="savings-code">100for600</div>
+                </div>
+            </div>
+            
+            <!-- Instructions -->
+            <div class="instructions">
+                <h3>So einfach geht's:</h3>
+                <ol>
+                    <li>Wählen Sie Ihre Lieblingsprodukte aus</li>
+                    <li>Klicken Sie auf einen Code zum Kopieren (oder geben Sie ihn manuell ein)</li>
+                    <li>Fügen Sie den Code im Warenkorb ein und genießen Sie Ihren Rabatt!</li>
+                </ol>
+            </div>
+            
+            <!-- CTA Button -->
+            <a href="https://www.rollandpole.com" class="cta-button">Jetzt einkaufen und sparen!</a>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p>Herzliche Grüße</p>
+            <p>Ihr Team von rollandpole.com</p>
+            <p>Bei Fragen sind wir jederzeit für Sie erreichbar.</p>
+        </div>
+    </div>
+
+    <script>
+        // Copy-to-Clipboard Funktion mit Sparkle Effekt
+        function copyCode(element, code) {
+            // Code in Clipboard kopieren
+            navigator.clipboard.writeText(code).then(() => {
+                const codeElement = element.querySelector('.savings-code');
+                
+                // Visuelles Feedback
+                codeElement.classList.add('copied');
+                
+                // Sparkle Effekt
+                createSparkles(element);
+                
+                // Reset nach 2 Sekunden
+                setTimeout(() => {
+                    codeElement.classList.remove('copied');
+                }, 2000);
+            });
+        }
+        
+        // Sparkle Animation erstellen
+        function createSparkles(element) {
+            const rect = element.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+            
+            for (let i = 0; i < 8; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.textContent = '✨';
+                sparkle.style.left = centerX + 'px';
+                sparkle.style.top = centerY + 'px';
+                
+                const angle = (i / 8) * Math.PI * 2;
+                const distance = 80;
+                const tx = Math.cos(angle) * distance;
+                const ty = Math.sin(angle) * distance;
+                
+                sparkle.style.setProperty('--tx', tx + 'px');
+                sparkle.style.setProperty('--ty', ty + 'px');
+                sparkle.style.animation = 'sparkleAnim 0.8s ease-out forwards';
+                
+                document.body.appendChild(sparkle);
+                
+                setTimeout(() => sparkle.remove(), 800);
+            }
+        }
+        
+        // Keyboard Support für bessere UX
+        document.querySelectorAll('.savings-card').forEach((card, index) => {
+            card.setAttribute('tabindex', '0');
+            card.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    card.click();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
